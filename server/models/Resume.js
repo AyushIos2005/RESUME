@@ -1,108 +1,79 @@
 import mongoose from "mongoose";
 
-const ResumeSchema = new mongoose.Schema(
+const resumeSchema = new mongoose.Schema(
   {
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-
-    // ─── Meta ───────────────────────────────────────────────
-    title:    { type: String, default: "Untitled Resume" },
-    public:   { type: Boolean, default: false },
-    template: { type: String, default: "classic" },
-    accent_color: { type: String, default: "#3b82f6" },
-
-    // ─── Personal Info ───────────────────────────────────────
-    personal_info: {
-      image:     { type: String, default: "" },
-      firstName: { type: String, default: "" },
-      lastName:  { type: String, default: "" },
-      email:     { type: String, default: "" },
-      phone:     { type: String, default: "" },
-      location:  { type: String, default: "" },
-      linkedin:  { type: String, default: "" },
-      github:    { type: String, default: "" },
-      website:   { type: String, default: "" },
+    // Yeh resume kis user ka hai (User model se link)
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true,
     },
-
-    // ─── Professional Summary ────────────────────────────────
-    professional_summary: { type: String, default: "" },
-
-    // ─── Skills ──────────────────────────────────────────────
-    skills: [{ type: String }],
-
-    // ─── Work Experience ─────────────────────────────────────
-    experience: [
-      {
-        company:     { type: String, default: "" },
-        position:    { type: String, default: "" },
-        location:    { type: String, default: "" },
-        startDate:   { type: String, default: "" },
-        endDate:     { type: String, default: "" },
-        current:     { type: Boolean, default: false },
-        description: { type: String, default: "" },
-      },
-    ],
-
-    // ─── Education ───────────────────────────────────────────
+    // Same clerkId bhi store kar lete hain, fast lookup ke liye
+    clerkId: {
+      type: String,
+      required: true,
+      index: true,
+    },
+    title: {
+      type: String,
+      default: "Untitled Resume",
+    },
+    personalInfo: {
+      fullName: { type: String, default: "" },
+      email: { type: String, default: "" },
+      phone: { type: String, default: "" },
+      address: { type: String, default: "" },
+      website: { type: String, default: "" },
+      linkedin: { type: String, default: "" },
+      summary: { type: String, default: "" },
+    },
     education: [
       {
-        institution: { type: String, default: "" },
-        degree:      { type: String, default: "" },
-        fieldOfStudy:{ type: String, default: "" },
-        startDate:   { type: String, default: "" },
-        endDate:     { type: String, default: "" },
-        current:     { type: Boolean, default: false },
-        grade:       { type: String, default: "" },
-        description: { type: String, default: "" },
+        institution: String,
+        degree: String,
+        fieldOfStudy: String,
+        startDate: String,
+        endDate: String,
+        description: String,
       },
     ],
-
-    // ─── Projects ────────────────────────────────────────────
+    experience: [
+      {
+        company: String,
+        position: String,
+        startDate: String,
+        endDate: String,
+        currentlyWorking: Boolean,
+        description: String,
+      },
+    ],
+    skills: [
+      {
+        type: String,
+      },
+    ],
     projects: [
       {
-        title:       { type: String, default: "" },
-        description: { type: String, default: "" },
-        techStack:   [{ type: String }],
-        liveUrl:     { type: String, default: "" },
-        githubUrl:   { type: String, default: "" },
-        startDate:   { type: String, default: "" },
-        endDate:     { type: String, default: "" },
+        name: String,
+        description: String,
+        link: String,
+        techStack: [String],
       },
     ],
-
-    // ─── Certifications ──────────────────────────────────────
-    certifications: [
-      {
-        name:        { type: String, default: "" },
-        issuer:      { type: String, default: "" },
-        issueDate:   { type: String, default: "" },
-        expiryDate:  { type: String, default: "" },
-        credentialUrl: { type: String, default: "" },
-      },
-    ],
-
-    // ─── Languages ───────────────────────────────────────────
-    languages: [
-      {
-        name:        { type: String, default: "" },
-        proficiency: {
-          type: String,
-          enum: ["Beginner", "Intermediate", "Advanced", "Native"],
-          default: "Intermediate",
-        },
-      },
-    ],
-
-    // ─── Achievements / Awards ───────────────────────────────
-    achievements: [
-      {
-        title:       { type: String, default: "" },
-        issuer:      { type: String, default: "" },
-        date:        { type: String, default: "" },
-        description: { type: String, default: "" },
-      },
-    ],
+    // Agar aage koi naya custom field add karna ho, toh yeh flexible field use kar sakte ho
+    extraSections: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    templateId: {
+      type: String,
+      default: "default",
+    },
   },
   { timestamps: true }
 );
 
-export default mongoose.model("Resume", ResumeSchema);
+const Resume = mongoose.model("Resume", resumeSchema);
+
+export default Resume;

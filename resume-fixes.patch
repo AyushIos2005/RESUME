@@ -1,0 +1,61 @@
+diff --git a/client/src/App.jsx b/client/src/App.jsx
+index d0f8e27..20b91e0 100644
+--- a/client/src/App.jsx
++++ b/client/src/App.jsx
+@@ -1,18 +1,16 @@
+ import React from 'react';
+ import { Routes, Route } from 'react-router-dom';
+ 
+-import Layout from ' @/pages/Layout';
+-import Home from ' @/pages/Home';
+-import Dashboard from ' @/pages/Dashboard';
+-import ResumeBuilder from ' @/pages/ResumeBuilder';
+-import Preview from ' @/pages/Preview';
+-import Login from ' @/pages/Login';
+-import Profile from ' @/pages/Profile';
+-import ContactSection from " @/pages/ContactSection";
+-import JoinCommunity from " @/pages/JoinCommunity";
+-import Privacy from " @/pages/Privacy";
+-import Term from " @/pages/Term";
+-import About from " @/pages/About";
++import Layout from '@/pages/Layout';
++import Home from '@/pages/Home';
++import Dashboard from '@/pages/Dashboard';
++import ResumeBuilder from '@/pages/ResumeBuilder';
++import Preview from '@/pages/Preview';
++import Login from '@/pages/Login';
++import Profile from '@/pages/Profile';
++import Privacy from "@/pages/Privacy";
++import Term from "@/pages/Term";
++import About from "@/pages/About";
+ 
+ const App = () => {
+   return (
+@@ -25,8 +23,6 @@ const App = () => {
+         <Route index element={<Home />} />
+         <Route path="profile" element={<Profile />} />
+         <Route path="about" element={<About />} />
+-        <Route path="contact" element={<ContactSection />} />
+-        <Route path="joincommunity" element={<JoinCommunity />} />
+         <Route path="privacy" element={<Privacy />} />
+         <Route path="term" element={<Term />} />
+ 
+diff --git a/client/vite.config.js b/client/vite.config.js
+index a2d3dc2..4c6d038 100644
+--- a/client/vite.config.js
++++ b/client/vite.config.js
+@@ -1,8 +1,14 @@
+ import { defineConfig } from 'vite'
+ import react from '@vitejs/plugin-react'
+ import tailwindcss from '@tailwindcss/vite'
++import path from 'path'
+ 
+ // https://vite.dev/config/
+ export default defineConfig({
+   plugins: [react(),tailwindcss(),],
++  resolve: {
++    alias: {
++      '@': path.resolve(__dirname, './src'),
++    },
++  },
+ })

@@ -57,7 +57,7 @@ const Privacy = () => {
           <section>
             <h2 className="section-title">6. Contact</h2>
             <p>
-              Email us at: <span className="text-green-400">your@email.com</span>
+              Email us at:com <span className="text-green-400">ayushverma8605@gmail.com.com</span>
             </p>
           </section>
 
